@@ -15,27 +15,27 @@ echo "📦 Instalando as bibliotecas Python necessárias via apt..."
 sudo apt install python3-psutil python3-pandas python3-boto3 -y  # Instalando bibliotecas via apt
 
 # Verificar se o repositório Java já foi clonado
-if [ -d "OnTrackSystems.jar" ]; then
+if [ -d "OnTrackSystems.Software" ]; then
     echo "📂 Repositório Java já existe, fazendo git pull..."
-    cd OnTrackSystems.jar
+    cd OnTrackSystems.Software
     git pull
     cd ..
 else
     echo "📁☕ Clonando o repositório Java..."
-    git clone https://github.com/OnTrackSystems/OnTrackSystems.jar.git
+    git clone https://github.com/OnTrackSystems/OnTrackSystems.Software.git
 fi
 
-# Clonando o repositório Python
-if [ -d "OnTrack-Systems.Python" ]; then
-    echo "📂 Repositório Python já existe, fazendo git pull..."
-    cd OnTrack-Systems.Python
-    git pull
-    cd ..
-else
-    echo "📁🐍 Clonando o repositório Python..."
-    git clone https://github.com/OnTrackSystems/OnTrack-Systems.Python.git
-fi
+cd OnTrackSystems.Software
 
-echo "✅ Processo concluído! Para executar a aplicação não esquece de acessar o diretório Java ou Python!"
+echo "Cadastrando máquina..."
+
+java -jar cadastrarServidor.jar
+
+java -jar monitoramentoSpTrans.jar &
+
+python3 monitoramento.py &
+
+
+echo "✅ Processo concluído!"
 
 
